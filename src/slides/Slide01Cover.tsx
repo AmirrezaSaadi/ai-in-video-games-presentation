@@ -1,5 +1,13 @@
 import { Slide } from '../components/primitives'
-import { COVER_GOAL, COVER_PLAYER, COVER_TRAIL, COVER_WALLS, pathD } from '../data/coverArt'
+import {
+  COVER_ENEMY,
+  COVER_ENEMY_CONE,
+  COVER_GOAL,
+  COVER_PLAYER,
+  COVER_TRAIL,
+  COVER_WALLS,
+  pathD,
+} from '../data/coverArt'
 
 /**
  * Slide 1 - cover.
@@ -91,9 +99,9 @@ export default function Slide01Cover() {
 
         {/* pursuing enemy with a vision cone */}
         <g>
-          <path d="M 132 700 L 22 620 L 22 780 Z" fill="rgba(255,84,112,0.16)" />
-          <circle cx="132" cy="700" r="46" fill="url(#cover-glow)" />
-          <circle cx="132" cy="700" r="15" fill="#ff5470" />
+          <path d={pathD(COVER_ENEMY_CONE) + ' Z'} fill="rgba(255,84,112,0.16)" />
+          <circle cx={COVER_ENEMY.x} cy={COVER_ENEMY.y} r={COVER_ENEMY.glow} fill="url(#cover-glow)" />
+          <circle cx={COVER_ENEMY.x} cy={COVER_ENEMY.y} r={COVER_ENEMY.body} fill="#ff5470" />
         </g>
 
         {/* goal */}

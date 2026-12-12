@@ -31,7 +31,9 @@ export const END_WALLS: Rect[] = [
 /** The search trail, as an orthogonal polyline from the player to the goal. */
 export const COVER_TRAIL: Vec[] = [
   [100, 940],
-  [100, 660],
+  [100, 900],
+  [280, 900],
+  [280, 660],
   [640, 660],
   [640, 180],
   [720, 180],
@@ -45,6 +47,19 @@ export const END_TRAIL: Vec[] = [
   [460, 880],
   [780, 880],
   [780, 940],
+]
+
+/**
+ * The pursuer on the cover: its body, the radius of its glow, and the vision
+ * cone it is looking down. The trail has to steer clear of both, so they are
+ * declared here rather than drawn as loose numbers in the slide.
+ */
+export const COVER_ENEMY = { x: 132, y: 700, body: 15, glow: 46 }
+
+export const COVER_ENEMY_CONE: Vec[] = [
+  [132, 700],
+  [22, 620],
+  [22, 780],
 ]
 
 /** Marker positions; each trail must begin and end on these. */
@@ -91,4 +106,52 @@ export function trailHitsWalls(points: Vec[], walls: Rect[], pad = 3.5): boolean
 /** True when a point lies inside any wall. */
 export function pointInWalls(p: Vec, walls: Rect[]): boolean {
   return walls.some((w) => p[0] >= w.x && p[0] <= w.x + w.w && p[1] >= w.y && p[1] <= w.y + w.h)
+}
+
+/** True when the point lies inside a polygon (ray casting). */
+export function pointInPolygon(p: Vec, poly: Vec[]): boolean {
+  let inside = false
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i, i += 1) {
+    const [xi, yi] = poly[i]
+    const [xj, yj] = poly[j]
+    const straddles = yi > p[1] !== yj > p[1]
+    if (straddles && p[0] < ((xj - xi) * (p[1] - yi)) / (yj - yi) + xi) inside = !inside
+  }
+  return inside
+}
+
+/** True when the axis-aligned segment a-b comes within `r` of the centre `c`. */
+export function segmentHitsCircle(a: Vec, b: Vec, c: Vec, r: number): boolean {
+  const steps = 512
+  for (let i = 0; i <= steps; i += 1) {
+    const t = i / steps
+    const x = a[0] + (b[0] - a[0]) * t
+    const y = a[1] + (b[1] - a[1]) * t
+    if (Math.hypot(x - c[0], y - c[1]) < r) return true
+  }
+  return false
+}
+
+/** True when any leg of the trail passes through the polygon. */
+export function trailHitsPolygon(points: Vec[], poly: Vec[]): boolean {
+  for (let i = 0; i < points.length - 1; i += 1) {
+    const steps = 512
+    for (let k = 0; k <= steps; k += 1) {
+      const t = k / steps
+      const p: Vec = [
+        points[i][0] + (points[i + 1][0] - points[i][0]) * t,
+        points[i][1] + (points[i + 1][1] - points[i][1]) * t,
+      ]
+      if (pointInPolygon(p, poly)) return true
+    }
+  }
+  return false
+}
+
+/** True when any leg of the trail passes within `r` of the given centre. */
+export function trailHitsCircle(points: Vec[], c: Vec, r: number): boolean {
+  for (let i = 0; i < points.length - 1; i += 1) {
+    if (segmentHitsCircle(points[i], points[i + 1], c, r)) return true
+  }
+  return false
 }

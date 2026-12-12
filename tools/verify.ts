@@ -10,6 +10,8 @@
 import { aStar, pathCost, heuristic, idx, toXY, type Grid, type Pt } from '../src/demos/astar'
 import { QLearner, DEFAULT_CONFIG, makeRng, ACTIONS, DEFAULT_MAZE } from '../src/demos/qlearning'
 import {
+  COVER_ENEMY,
+  COVER_ENEMY_CONE,
   COVER_GOAL,
   COVER_PLAYER,
   COVER_TRAIL,
@@ -19,7 +21,10 @@ import {
   END_TRAIL,
   END_WALLS,
   pathD,
+  pointInPolygon,
   pointInWalls,
+  trailHitsCircle,
+  trailHitsPolygon,
   trailHitsWalls,
   type Rect,
   type Vec,
@@ -713,6 +718,34 @@ function train(learner: QLearner, episodes: number, stepCap = 2_000_000): number
     check(`no marker on the ${name} art sits inside a wall`, !pointInWalls(from, walls) && !pointInWalls(to, walls))
     check(`the ${name} art has walls to route around`, walls.length >= 3)
   }
+}
+
+// 2b. the cover art's pursuer: the trail must not run through the enemy, its
+//     glow, or the vision cone it is looking down
+{
+  const bodyR = COVER_ENEMY.body
+  const glowR = COVER_ENEMY.glow
+  const centre: Vec = [COVER_ENEMY.x, COVER_ENEMY.y]
+
+  check('the pursuer is a triangle-plus-body, not a stray point', COVER_ENEMY_CONE.length === 3 && bodyR > 0)
+  check('the pursuer does not stand inside a wall', !pointInWalls(centre, COVER_WALLS), `at ${JSON.stringify(centre)}`)
+  check(
+    'no cover leg crosses the pursuer itself',
+    !trailHitsCircle(COVER_TRAIL, centre, bodyR),
+    `trail=${pathD(COVER_TRAIL)}`,
+  )
+  check(
+    'no cover leg crosses the pursuer glow',
+    !trailHitsCircle(COVER_TRAIL, centre, glowR),
+    `trail=${pathD(COVER_TRAIL)}`,
+  )
+  check(
+    'no cover leg runs through the vision cone',
+    !trailHitsPolygon(COVER_TRAIL, COVER_ENEMY_CONE),
+    `trail=${pathD(COVER_TRAIL)}`,
+  )
+  check('no cover waypoint sits in the vision cone', !COVER_TRAIL.some((p) => pointInPolygon(p, COVER_ENEMY_CONE)))
+  check('the pursuer is inside the art frame', centre[0] > 0 && centre[1] > 0 && centre[0] < 860 && centre[1] < 1000)
 }
 
 /* ------------------------------------------------------------- report */
