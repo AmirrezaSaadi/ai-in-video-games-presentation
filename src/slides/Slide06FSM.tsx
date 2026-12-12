@@ -70,9 +70,6 @@ export default function Slide06FSM() {
                 <li style={{ fontSize: 14.5 }}>
                   Transitions multiply: ten states can need ninety hand-written crossings.
                 </li>
-                <li style={{ fontSize: 14.5 }}>
-                  No memory and no plan: every situation must be anticipated by a human, in advance.
-                </li>
                 <li style={{ fontSize: 14.5 }}>Hierarchical and stack-based machines delay the problem; they do not remove it.</li>
               </ul>
             </div>

@@ -65,8 +65,8 @@ export default function Slide08Pathfinding() {
                 The two sets
               </h2>
               <p className="t-small" style={{ fontSize: 13.5 }}>
-                <b className="t-em">Open set</b> (frontier): discovered, not yet expanded. <b className="t-em">Closed set</b>:
-                already expanded. The amber cells are the open set; the blue trail is the closed set.
+                <b className="t-em">Open set</b> (frontier): discovered, not yet expanded - the amber cells.{' '}
+                <b className="t-em">Closed set</b>: already expanded - the blue trail.
               </p>
             </div>
 

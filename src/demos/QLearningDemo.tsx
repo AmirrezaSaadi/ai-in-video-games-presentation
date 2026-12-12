@@ -282,8 +282,7 @@ export default function QLearningDemo() {
           </ul>
 
           <p className="demo-note">
-            Epsilon falls from 1.0 toward 0.05, so the agent explores at first and then exploits what it has learned. Speed is
-            steps per rendered frame, about &times;60 per second.
+            &epsilon; falls from 1.0 to 0.05: explore first, exploit later.
           </p>
         </aside>
       </div>

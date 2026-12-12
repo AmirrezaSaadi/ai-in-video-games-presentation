@@ -535,7 +535,7 @@ export default function FSMDemo() {
             </div>
           </dl>
 
-          <div className="demo-log" style={{ flex: '0 0 120px' }}>
+          <div className="demo-log" style={{ flex: '0 0 100px' }}>
             {s.log
               .slice(-5)
               .reverse()

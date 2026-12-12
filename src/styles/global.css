@@ -957,7 +957,7 @@ body {
 }
 
 .demo-side {
-  flex: 0 0 210px;
+  flex: 0 0 240px;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -968,16 +968,16 @@ body {
 
 .demo-side--wide {
   flex: 0 0 352px;
-  gap: 9px;
-  padding: 10px;
+  gap: 7px;
+  padding: 9px;
 }
 
 .legend {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 3px;
   font-family: var(--font-mono);
-  font-size: 13.2px;
+  font-size: 12.4px;
   letter-spacing: 0.06em;
   color: var(--fg-faint);
 }
@@ -1144,15 +1144,15 @@ body {
   display: flex;
   justify-content: space-between;
   gap: 14px;
-  padding: 8px 11px;
+  padding: 5px 9px;
   background: #070b12;
 }
 
 .demo-readout dt {
   color: var(--fg-dim);
-  letter-spacing: 0.1em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  font-size: 13.8px;
+  font-size: 12.6px;
 }
 
 .demo-readout dd {

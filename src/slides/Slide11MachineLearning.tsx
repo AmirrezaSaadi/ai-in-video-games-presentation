@@ -96,9 +96,9 @@ export default function Slide11MachineLearning() {
             </p>
           </div>
 
-          <div className="rise" style={{ animationDelay: '180ms', display: 'flex', flexDirection: 'column', gap: 11, minHeight: 0, overflow: 'hidden' }}>
+          <div className="rise" style={{ animationDelay: '180ms', display: 'flex', flexDirection: 'column', gap: 8, minHeight: 0, overflow: 'hidden' }}>
             <div>
-              <h2 className="t-label" style={{ marginBottom: 7 }}>
+              <h2 className="t-label" style={{ marginBottom: 5 }}>
                 Three flavours of learning
               </h2>
               <dl className="deflist" style={{ fontSize: 13 }}>
@@ -118,13 +118,13 @@ export default function Slide11MachineLearning() {
             </div>
 
             <div>
-              <h2 className="t-label" style={{ marginBottom: 7 }}>
+              <h2 className="t-label" style={{ marginBottom: 5 }}>
                 The update rule the demo is running
               </h2>
               <div
                 className="t-mono"
                 style={{
-                  padding: '9px 12px',
+                  padding: '7px 11px',
                   background: 'rgba(232,121,249,0.07)',
                   border: '1px solid rgba(232,121,249,0.34)',
                   fontSize: 14,
@@ -147,8 +147,8 @@ export default function Slide11MachineLearning() {
                 Exploration versus exploitation
               </h2>
               <p className="t-small" style={{ fontSize: 13.5 }}>
-                The agent starts at &epsilon; = 1 and always explores; &epsilon; decays each episode until it exploits
-                what it has learned. Pure exploitation never finds a better route, pure exploration never uses one.
+                &epsilon; starts at 1 and decays each episode: explore first, exploit later, because pure exploitation
+                never finds a better route.
               </p>
             </div>
 
