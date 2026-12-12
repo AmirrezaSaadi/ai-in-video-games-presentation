@@ -26,30 +26,32 @@ function FlowCurve() {
         PLAYER SKILL
       </text>
 
-      {/* zones */}
+      {/* --- bands (drawn first) ---------------------------------- */}
       <rect x="50" y="20" width="410" height="72" fill="rgba(255,84,112,0.07)" />
-      <text x="60" y="46" fill="#ff8fa3" fontSize="11.5" style={{ fontFamily: 'var(--font-mono)' }}>
+      <polygon points="50,250 460,20 460,120 50,250" fill="rgba(245,178,62,0.07)" />
+      <polygon points="50,250 460,20 460,250" fill="rgba(76,201,240,0.05)" />
+
+      {/* --- curves ----------------------------------------------- */}
+      <path d="M 50 250 C 200 230 380 200 460 190" fill="none" stroke="#4cc9f0" strokeWidth="2" />
+      <path d="M 50 250 C 200 120 380 40 460 24" fill="none" stroke="#ff5470" strokeWidth="2" strokeDasharray="6 5" />
+
+      {/* --- labels last, so no line is ever painted over its own text */}
+      <text x="60" y="42" fill="#ff8fa3" fontSize="11.5" style={{ fontFamily: 'var(--font-mono)' }}>
         FRUSTRATION - the AI out-classes the player
       </text>
-      <polygon points="50,250 460,20 460,120 50,250" fill="rgba(245,178,62,0.07)" />
-      <text x="150" y="196" fill="#f5b23e" fontSize="11.5" style={{ fontFamily: 'var(--font-mono)' }}>
+      <text x="60" y="108" fill="#f5b23e" fontSize="12" style={{ fontFamily: 'var(--font-mono)', fontWeight: 600 }}>
         FLOW
       </text>
-      <text x="230" y="214" fill="#8a9ab4" fontSize="10.5" style={{ fontFamily: 'var(--font-mono)' }}>
-        the band a designer is aiming for
+      <text x="60" y="128" fill="#8a9ab4" fontSize="10.5" style={{ fontFamily: 'var(--font-mono)' }}>
+        the band a designer aims for
       </text>
-      <polygon points="50,250 460,20 460,250" fill="rgba(76,201,240,0.05)" />
-      <text x="60" y="240" fill="#7f93b0" fontSize="11.5" style={{ fontFamily: 'var(--font-mono)' }}>
+      <text x="60" y="238" fill="#7f93b0" fontSize="11.5" style={{ fontFamily: 'var(--font-mono)' }}>
         BOREDOM - the AI cannot lose
       </text>
-
-      {/* curves */}
-      <path d="M 50 250 C 200 230 380 200 460 190" fill="none" stroke="#4cc9f0" strokeWidth="2" />
-      <text x="300" y="180" fill="#4cc9f0" fontSize="11" style={{ fontFamily: 'var(--font-mono)' }}>
+      <text x="256" y="186" fill="#4cc9f0" fontSize="11" style={{ fontFamily: 'var(--font-mono)' }}>
         a fair but mortal opponent
       </text>
-      <path d="M 50 250 C 200 120 380 40 460 24" fill="none" stroke="#ff5470" strokeWidth="2" strokeDasharray="6 5" />
-      <text x="286" y="66" fill="#ff5470" fontSize="11" style={{ fontFamily: 'var(--font-mono)' }}>
+      <text x="256" y="62" fill="#ff5470" fontSize="11" style={{ fontFamily: 'var(--font-mono)' }}>
         an optimal opponent
       </text>
     </svg>

@@ -1166,7 +1166,10 @@ body {
   font-size: 14.4px;
   line-height: 1.7;
   color: var(--fg-faint);
-  overflow: hidden;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  min-height: 0;
   padding: 12px 14px;
   border: 1px solid var(--line);
   background: #05080e;

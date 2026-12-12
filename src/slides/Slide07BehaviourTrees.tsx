@@ -32,8 +32,7 @@ function TreeDiagram() {
       {label(224, 30, 'Selector', 17)}
       {label(224, 50, 'OR - the first child that succeeds wins', 14, '#8a9ab4')}
       {edge(440, 62, 200, 106)}
-      {edge(440, 62, 400, 106)}
-      {edge(440, 62, 640, 106)}
+      {edge(440, 62, 670, 106)}
 
       {/* combat branch */}
       {box(90, 106, 220, 40, 'seq').rect}

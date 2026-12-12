@@ -129,7 +129,7 @@ export default function Slide04History() {
               alt="Rogue ASCII dungeon screen"
               caption="Rogue, 1980 - generated dungeons"
               ratio={16 / 9}
-              pixel
+              fit="contain"
               style={{ flex: '1 1 0', minWidth: 0, background: '#070a11' }}
             />
             <Figure

@@ -10,7 +10,8 @@ export function useStageScale(): number {
   useEffect(() => {
     const measure = () => {
       const availW = Math.max(window.innerWidth - 40, 320)
-      const availH = Math.max(window.innerHeight - 64, 200)
+      // 58px reserved above the slide + 74px below (see .stage-wrap) + slack
+      const availH = Math.max(window.innerHeight - 140, 200)
       setScale(Math.min(availW / 1920, availH / 1080))
     }
     measure()

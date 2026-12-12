@@ -147,7 +147,7 @@ focus it; click elsewhere (or press `Esc`) to hand control back to the deck.
    - **Heal** / **Reset** / **Pause** / **Time scale**.
 4. The diagram on the right is generated from the same transition table the simulation runs, so the
    lit node and the lit edge are what actually fired. The log underneath timestamps every
-   transition with the rule that caused it.
+   transition with the rule that caused it, and scrolls once it fills.
 
 ### Q-learning (slide 11)
 

@@ -31,7 +31,7 @@ export default function Slide17ThankYou() {
         <rect x="300" y="480" width="360" height="40" fill="#131c2c" />
         <rect x="620" y="220" width="40" height="240" fill="#131c2c" />
         <path
-          d="M 100 100 L 240 100 L 240 300 L 420 300 L 420 520 L 620 520 L 620 800 L 780 800 L 780 940"
+          d="M 100 100 L 100 560 L 460 560 L 460 880 L 780 880 L 780 940"
           fill="none"
           stroke="url(#end-path)"
           strokeWidth="7"
@@ -39,7 +39,7 @@ export default function Slide17ThankYou() {
           strokeLinejoin="round"
         />
         <path
-          d="M 100 100 L 240 100 L 240 300 L 420 300 L 420 520 L 620 520 L 620 800 L 780 800 L 780 940"
+          d="M 100 100 L 100 560 L 460 560 L 460 880 L 780 880 L 780 940"
           fill="none"
           stroke="#ffffff"
           strokeWidth="2"

@@ -59,48 +59,52 @@ function FearVisual() {
   const box = (x: number, y: number, w: number, h: number, label: string, sub: string, accent: string) => (
     <g key={label}>
       <rect x={x} y={y} width={w} height={h} fill={`${accent}14`} stroke={accent} strokeWidth="1.4" />
-      <text x={x + 12} y={y + 24} fill="#eaf1fb" fontSize="14" style={{ fontFamily: 'var(--font-display)', fontWeight: 600 }}>
+      <text x={x + 14} y={y + 26} fill="#eaf1fb" fontSize="14.5" style={{ fontFamily: 'var(--font-display)', fontWeight: 600 }}>
         {label}
       </text>
-      <text x={x + 12} y={y + 46} fill="#a6b6cf" fontSize="11.5" style={{ fontFamily: 'var(--font-mono)' }}>
+      <text x={x + 14} y={y + 48} fill="#c2cfe2" fontSize="12" style={{ fontFamily: 'var(--font-mono)' }}>
         {sub}
       </text>
     </g>
   )
   return (
-    <svg viewBox="0 0 560 400" className="diagram" style={{ width: '100%', height: 'auto' }} role="img" aria-label="F.E.A.R. architecture: perception, goal set, planner, action set and a three-state machine">
+    <svg viewBox="0 0 600 434" className="diagram" style={{ width: '100%', height: 'auto' }} role="img" aria-label="F.E.A.R. architecture: perception, goal set, planner, action set and a three-state machine">
       <defs>
         <marker id="fear-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
           <path d="M0 0 L10 5 L0 10 z" fill="rgba(160,190,235,0.6)" />
         </marker>
       </defs>
-      {box(20, 30, 240, 62, 'Perception', 'sensors + cached cover list', '#4cc9f0')}
-      {box(20, 120, 240, 62, 'Goal set', 'goals compete by priority', '#f5b23e')}
-      {box(20, 210, 240, 78, 'Planner', 'A* over actions: preconditions, effects', '#ff5470')}
-      {box(20, 316, 240, 62, 'Action set', 'per character type', '#e879f9')}
-      {box(310, 120, 230, 62, 'Finite state machine', 'Goto / Animate / UseSmartObject', '#8b5cf6')}
-      {box(310, 210, 230, 78, 'Re-plan on failure', 'door slammed, cover lost', '#ff5470')}
-      <path d="M 140 92 V 120" className="d-line" markerEnd="url(#fear-a)" />
-      <path d="M 140 182 V 210" className="d-line" markerEnd="url(#fear-a)" />
-      <path d="M 140 288 V 316" className="d-line" markerEnd="url(#fear-a)" />
-      <path d="M 260 152 H 310" className="d-line" markerEnd="url(#fear-a)" />
-      <path d="M 425 182 V 210" className="d-line" markerEnd="url(#fear-a)" />
-      <path d="M 310 240 H 260" className="d-line" markerEnd="url(#fear-a)" />
-      <text x="290" y="252" fill="#ff5470" fontSize="10.5" style={{ fontFamily: 'var(--font-mono)' }}>
-        replan
-      </text>
-      <rect x="20" y="30" width="0" height="0" />
-      <text x="310" y="46" fill="#f5b23e" fontSize="13" style={{ fontFamily: 'var(--font-display)', fontWeight: 600 }}>
+
+      {box(16, 40, 280, 66, 'Perception', 'sensors + cached cover list', '#4cc9f0')}
+      {box(16, 130, 280, 66, 'Goal set', 'goals compete by priority', '#f5b23e')}
+      {box(16, 220, 280, 84, 'Planner', 'A* over actions, preconditions', '#ff5470')}
+      {box(16, 328, 280, 66, 'Action set', 'per character type', '#e879f9')}
+
+      <text x="346" y="56" fill="#f5b23e" fontSize="13.5" style={{ fontFamily: 'var(--font-display)', fontWeight: 600 }}>
         Squad layer
       </text>
-      <text x="310" y="66" fill="#a6b6cf" fontSize="11.5" style={{ fontFamily: 'var(--font-mono)' }}>
-        suppression fire, flanking, grenades to flush
+      <text x="346" y="78" fill="#c2cfe2" fontSize="12" style={{ fontFamily: 'var(--font-mono)' }}>
+        suppression fire, flanking,
       </text>
-      <text x="310" y="86" fill="#a6b6cf" fontSize="11.5" style={{ fontFamily: 'var(--font-mono)' }}>
-        coordinated by shouted orders the player can hear
+      <text x="346" y="96" fill="#c2cfe2" fontSize="12" style={{ fontFamily: 'var(--font-mono)' }}>
+        grenades to flush
       </text>
-      <text x="20" y="398" fill="#8a9ab4" fontSize="11.5" style={{ fontFamily: 'var(--font-mono)' }}>
-        no learning anywhere in the loop - only search over designer-authored actions
+
+      {box(346, 118, 254, 66, 'Finite state machine', 'Goto / Animate / UseObject', '#8b5cf6')}
+      {box(346, 210, 254, 84, 'Re-plan on failure', 'door slammed, cover lost', '#ff5470')}
+
+      <path d="M 156 106 V 130" className="d-line" markerEnd="url(#fear-a)" />
+      <path d="M 156 196 V 220" className="d-line" markerEnd="url(#fear-a)" />
+      <path d="M 156 304 V 328" className="d-line" markerEnd="url(#fear-a)" />
+      <path d="M 296 163 H 346" className="d-line" markerEnd="url(#fear-a)" />
+      <path d="M 473 184 V 210" className="d-line" markerEnd="url(#fear-a)" />
+      <path d="M 346 252 H 296" className="d-line" markerEnd="url(#fear-a)" />
+      <text x="300" y="244" fill="#ff5470" fontSize="11" style={{ fontFamily: 'var(--font-mono)' }}>
+        replan
+      </text>
+
+      <text x="16" y="424" fill="#8a9ab4" fontSize="12" style={{ fontFamily: 'var(--font-mono)' }}>
+        no learning in the loop - only search over authored actions
       </text>
     </svg>
   )
@@ -161,53 +165,56 @@ function L4DVisual() {
 /** Alien: Isolation: a director that knows everything, and a creature that does not. */
 function AlienVisual() {
   return (
-    <svg viewBox="0 0 560 400" className="diagram" style={{ width: '100%', height: 'auto' }} role="img" aria-label="Alien: Isolation's two layers: a director with full knowledge and an alien that must sense the player itself">
-      <rect x="20" y="20" width="520" height="120" fill="rgba(139,92,246,0.06)" stroke="rgba(139,92,246,0.4)" strokeWidth="1.4" />
-      <text x="38" y="46" fill="#c4b5fd" fontSize="15" style={{ fontFamily: 'var(--font-display)', fontWeight: 600 }}>
+    <svg viewBox="0 0 600 420" className="diagram" style={{ width: '100%', height: 'auto' }} role="img" aria-label="Alien: Isolation's two layers: a director with full knowledge and an alien that must sense the player itself">
+      <rect x="16" y="16" width="568" height="116" fill="rgba(139,92,246,0.06)" stroke="rgba(139,92,246,0.4)" strokeWidth="1.4" />
+      <text x="32" y="42" fill="#c4b5fd" fontSize="15" style={{ fontFamily: 'var(--font-display)', fontWeight: 600 }}>
         Director (macro)
       </text>
-      <text x="38" y="70" fill="#a6b6cf" fontSize="12" style={{ fontFamily: 'var(--font-mono)' }}>
+      <text x="32" y="66" fill="#c2cfe2" fontSize="12" style={{ fontFamily: 'var(--font-mono)' }}>
         always knows the player&rsquo;s exact position
       </text>
-      <text x="38" y="90" fill="#a6b6cf" fontSize="12" style={{ fontFamily: 'var(--font-mono)' }}>
-        tracks a menace gauge: proximity, line of sight, reachable blips
+      <text x="32" y="86" fill="#c2cfe2" fontSize="12" style={{ fontFamily: 'var(--font-mono)' }}>
+        tracks a menace gauge: proximity, line of sight, blips
       </text>
-      <text x="38" y="110" fill="#a6b6cf" fontSize="12" style={{ fontFamily: 'var(--font-mono)' }}>
+      <text x="32" y="106" fill="#c2cfe2" fontSize="12" style={{ fontFamily: 'var(--font-mono)' }}>
         at peak menace it withdraws the creature to the vents
       </text>
+      <text x="32" y="124" fill="#c2cfe2" fontSize="12" style={{ fontFamily: 'var(--font-mono)' }}>
+        it never says where you are - only that you are near
+      </text>
 
-      <rect x="20" y="160" width="520" height="150" fill="rgba(255,84,112,0.05)" stroke="rgba(255,84,112,0.4)" strokeWidth="1.4" />
-      <text x="38" y="186" fill="#ff8fa3" fontSize="15" style={{ fontFamily: 'var(--font-display)', fontWeight: 600 }}>
+      <path d="M 300 132 V 156" className="d-line d-dash" />
+      <text x="314" y="150" fill="#e879f9" fontSize="11.5" style={{ fontFamily: 'var(--font-mono)' }}>
+        a hint about the area only
+      </text>
+
+      <rect x="16" y="156" width="568" height="156" fill="rgba(255,84,112,0.05)" stroke="rgba(255,84,112,0.4)" strokeWidth="1.4" />
+      <text x="32" y="182" fill="#ff8fa3" fontSize="15" style={{ fontFamily: 'var(--font-display)', fontWeight: 600 }}>
         Alien (micro) - a behaviour tree, ~100 nodes
       </text>
-      <text x="38" y="210" fill="#a6b6cf" fontSize="12" style={{ fontFamily: 'var(--font-mono)' }}>
+      <text x="32" y="206" fill="#c2cfe2" fontSize="12" style={{ fontFamily: 'var(--font-mono)' }}>
         sensors: several vision cones, short-range traces behind it,
       </text>
-      <text x="38" y="228" fill="#a6b6cf" fontSize="12" style={{ fontFamily: 'var(--font-mono)' }}>
-        hearing with thresholds (gunfire far louder than footsteps), touch
+      <text x="32" y="224" fill="#c2cfe2" fontSize="12" style={{ fontFamily: 'var(--font-mono)' }}>
+        hearing with thresholds (gunfire far louder than footsteps)
       </text>
-      <text x="38" y="248" fill="#a6b6cf" fontSize="12" style={{ fontFamily: 'var(--font-mono)' }}>
+      <text x="32" y="244" fill="#c2cfe2" fontSize="12" style={{ fontFamily: 'var(--font-mono)' }}>
         every reading decays, so the creature forgets you
       </text>
-      <text x="38" y="272" fill="#a6b6cf" fontSize="12" style={{ fontFamily: 'var(--font-mono)' }}>
-        branches unlock across the campaign - the illusion of learning,
+      <text x="32" y="268" fill="#c2cfe2" fontSize="12" style={{ fontFamily: 'var(--font-mono)' }}>
+        branches unlock across the campaign - the illusion of
       </text>
-      <text x="38" y="290" fill="#a6b6cf" fontSize="12" style={{ fontFamily: 'var(--font-mono)' }}>
-        not machine learning, and never triggered by your deaths
-      </text>
-
-      <path d="M 280 140 V 160" className="d-line d-dash" />
-      <text x="292" y="156" fill="#e879f9" fontSize="11.5" style={{ fontFamily: 'var(--font-mono)' }}>
-        a hint about the general area - never the exact position
+      <text x="32" y="286" fill="#c2cfe2" fontSize="12" style={{ fontFamily: 'var(--font-mono)' }}>
+        learning, not machine learning, never triggered by deaths
       </text>
 
-      <text x="20" y="342" fill="#a6b6cf" fontSize="12" style={{ fontFamily: 'var(--font-mono)' }}>
-        &ldquo;the alien is never allowed to cheat - you can fool it, surprise it and escape it&rdquo;
+      <text x="16" y="344" fill="#c2cfe2" fontSize="12" style={{ fontFamily: 'var(--font-mono)' }}>
+        &ldquo;the alien is never allowed to cheat - you can fool it and escape it&rdquo;
       </text>
-      <text x="20" y="366" fill="#8a9ab4" fontSize="11.5" style={{ fontFamily: 'var(--font-mono)' }}>
-        across a 12-18 hour campaign the creature only teleports twice, both for cutscenes
+      <text x="16" y="368" fill="#8a9ab4" fontSize="11.5" style={{ fontFamily: 'var(--font-mono)' }}>
+        across a 12-18 hour campaign the creature teleports twice, for cutscenes
       </text>
-      <text x="20" y="390" fill="#6d7f99" fontSize="11" style={{ fontFamily: 'var(--font-mono)' }}>
+      <text x="16" y="392" fill="#8598b3" fontSize="11" style={{ fontFamily: 'var(--font-mono)' }}>
         two cooperating layers - not two AIs fighting each other
       </text>
     </svg>
@@ -247,9 +254,9 @@ function SimsVisual() {
             <text x={x} y={y + 12} fill="#eaf1fb" fontSize="12" style={{ fontFamily: 'var(--font-mono)' }}>
               {m.n}
             </text>
-            <rect x={x} y={y + 20} width="120" height="9" fill="rgba(255,255,255,0.07)" />
-            <rect x={x} y={y + 20} width={120 * m.v} height="9" fill={m.v < 0.3 ? '#ff5470' : '#4cc9f0'} />
-            <text x={x + 122} y={y + 29} fill="#8a9ab4" fontSize="10" style={{ fontFamily: 'var(--font-mono)' }}>
+            <rect x={x} y={y + 20} width="100" height="9" fill="rgba(255,255,255,0.07)" />
+            <rect x={x} y={y + 20} width={100 * m.v} height="9" fill={m.v < 0.3 ? '#ff5470' : '#4cc9f0'} />
+            <text x={x + 110} y={y + 29} fill="#8a9ab4" fontSize="10.5" style={{ fontFamily: 'var(--font-mono)' }}>
               {Math.round(m.v * 100)}
             </text>
           </g>
@@ -266,15 +273,16 @@ function SimsVisual() {
             <text x="16" y={y + 12} fill="#eaf1fb" fontSize="12" style={{ fontFamily: 'var(--font-mono)' }}>
               {a.n}
             </text>
+            <rect x="230" y={y + 2} width="260" height="12" fill="rgba(255,255,255,0.07)" />
             <rect x="230" y={y + 2} width={260 * a.score} height="12" fill={a.score > 0.5 ? '#34d399' : 'rgba(52,211,153,0.35)'} />
-            <text x={500} y={y + 12} fill="#8a9ab4" fontSize="10.5" style={{ fontFamily: 'var(--font-mono)' }}>
+            <text x={506} y={y + 12} fill="#8a9ab4" fontSize="10.5" style={{ fontFamily: 'var(--font-mono)' }}>
               {a.score.toFixed(2)}
             </text>
           </g>
         )
       })}
       <text x="16" y="392" fill="#8a9ab4" fontSize="11.5" style={{ fontFamily: 'var(--font-mono)' }}>
-        per-motive curves &middot; personality weights &middot; proximity &middot; hard predicates - then a random pick from the top
+        per-motive curves &middot; personality weights &middot; proximity &middot; hard predicates
       </text>
     </svg>
   )

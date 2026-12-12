@@ -21,6 +21,11 @@
   display: flex;
   overflow: auto;
   scrollbar-width: thin;
+  /* The header strip and the control cluster are absolutely positioned over
+     this box (which spans the whole viewport), so their room is reserved here:
+     58px clears the progress bar plus the header strip, 74px clears the
+     controls, leaving a visible gap above and below the slide. */
+  padding: 58px 0 74px;
 }
 
 /* The sizer carries the *scaled* layout size, so the wrapper scrolls correctly
