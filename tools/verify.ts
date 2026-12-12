@@ -10,6 +10,21 @@
 import { aStar, pathCost, heuristic, idx, toXY, type Grid, type Pt } from '../src/demos/astar'
 import { QLearner, DEFAULT_CONFIG, makeRng, ACTIONS, DEFAULT_MAZE } from '../src/demos/qlearning'
 import {
+  COVER_GOAL,
+  COVER_PLAYER,
+  COVER_TRAIL,
+  COVER_WALLS,
+  END_GOAL,
+  END_START,
+  END_TRAIL,
+  END_WALLS,
+  pathD,
+  pointInWalls,
+  trailHitsWalls,
+  type Rect,
+  type Vec,
+} from '../src/data/coverArt'
+import {
   RULES,
   NPC_STATES,
   transition,
@@ -673,6 +688,31 @@ function train(learner: QLearner, episodes: number, stepCap = 2_000_000): number
   )
   check('the lap finishes in a sensible time', t < 60, `lap took ${t.toFixed(1)}s`)
   check('the guard never ends up inside a wall while patrolling', !blockedAt(pos, R, ARENA_WALLS))
+}
+
+/* ------------------------------------------------------- cover-art trails */
+// The decorative search trail on the first and last slides must route around
+// the wall blocks, not through them, and must still run from the marker that
+// represents the player to the marker that represents the goal.
+{
+  const cases: { name: string; trail: Vec[]; walls: Rect[]; from: Vec; to: Vec }[] = [
+    { name: 'cover', trail: COVER_TRAIL, walls: COVER_WALLS, from: COVER_PLAYER, to: COVER_GOAL },
+    { name: 'closing slide', trail: END_TRAIL, walls: END_WALLS, from: END_START, to: END_GOAL },
+  ]
+
+  for (const { name, trail, walls, from, to } of cases) {
+    check(`the ${name} trail has at least two legs`, trail.length >= 2, `points=${trail.length}`)
+    check(`the ${name} trail is orthogonal`, trail.slice(1).every((p, i) => p[0] === trail[i][0] || p[1] === trail[i][1]))
+    check(`the ${name} trail starts on the player marker`, trail[0][0] === from[0] && trail[0][1] === from[1])
+    const last = trail[trail.length - 1]
+    check(`the ${name} trail ends on the goal marker`, last[0] === to[0] && last[1] === to[1])
+
+    const inWall = trail.filter((p) => pointInWalls(p, walls))
+    check(`no ${name} waypoint sits inside a wall`, inWall.length === 0, `inside=${JSON.stringify(inWall)}`)
+    check(`no ${name} leg crosses a wall`, !trailHitsWalls(trail, walls), `trail=${pathD(trail)}`)
+    check(`no marker on the ${name} art sits inside a wall`, !pointInWalls(from, walls) && !pointInWalls(to, walls))
+    check(`the ${name} art has walls to route around`, walls.length >= 3)
+  }
 }
 
 /* ------------------------------------------------------------- report */

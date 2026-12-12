@@ -1,4 +1,5 @@
 import { Slide } from '../components/primitives'
+import { COVER_GOAL, COVER_PLAYER, COVER_TRAIL, COVER_WALLS, pathD } from '../data/coverArt'
 
 /**
  * Slide 1 - cover.
@@ -46,18 +47,14 @@ export default function Slide01Cover() {
 
         {/* wall segments, reading as a level */}
         <g fill="#131c2c" opacity="0.92">
-          <rect x="200" y="120" width="40" height="320" />
-          <rect x="120" y="560" width="360" height="40" />
-          <rect x="560" y="240" width="40" height="280" />
-          <rect x="360" y="800" width="320" height="40" />
-          <rect x="680" y="520" width="40" height="240" />
+          {COVER_WALLS.map((w) => (
+            <rect key={`w${w.x}-${w.y}`} x={w.x} y={w.y} width={w.w} height={w.h} />
+          ))}
         </g>
         <g fill="rgba(160,190,235,0.16)">
-          <rect x="200" y="120" width="40" height="3" />
-          <rect x="120" y="560" width="360" height="3" />
-          <rect x="560" y="240" width="40" height="3" />
-          <rect x="360" y="800" width="320" height="3" />
-          <rect x="680" y="520" width="40" height="3" />
+          {COVER_WALLS.map((w) => (
+            <rect key={`edge${w.x}-${w.y}`} x={w.x} y={w.y} width={w.w} height="3" />
+          ))}
         </g>
 
         {/* expanded nodes, drifting away from the current frontier */}
@@ -74,7 +71,7 @@ export default function Slide01Cover() {
 
         {/* the search path itself */}
         <path
-          d="M 100 940 L 100 660 L 640 660 L 640 180 L 720 180 L 720 100"
+          d={pathD(COVER_TRAIL)}
           fill="none"
           stroke="url(#cover-path)"
           strokeWidth="7"
@@ -82,7 +79,7 @@ export default function Slide01Cover() {
           strokeLinejoin="round"
         />
         <path
-          d="M 100 940 L 100 660 L 640 660 L 640 180 L 720 180 L 720 100"
+          d={pathD(COVER_TRAIL)}
           fill="none"
           stroke="#ffffff"
           strokeWidth="2"
@@ -101,14 +98,14 @@ export default function Slide01Cover() {
 
         {/* goal */}
         <g>
-          <circle cx="720" cy="100" r="52" fill="url(#cover-glow2)" />
-          <circle cx="720" cy="100" r="22" fill="none" stroke="#e879f9" strokeWidth="3" />
-          <circle cx="720" cy="100" r="8" fill="#e879f9" />
+          <circle cx={COVER_GOAL[0]} cy={COVER_GOAL[1]} r="52" fill="url(#cover-glow2)" />
+          <circle cx={COVER_GOAL[0]} cy={COVER_GOAL[1]} r="22" fill="none" stroke="#e879f9" strokeWidth="3" />
+          <circle cx={COVER_GOAL[0]} cy={COVER_GOAL[1]} r="8" fill="#e879f9" />
         </g>
 
         {/* player */}
-        <circle cx="100" cy="940" r="13" fill="#eaf1fb" />
-        <circle cx="100" cy="940" r="24" fill="none" stroke="rgba(234,241,251,0.3)" strokeWidth="2" />
+        <circle cx={COVER_PLAYER[0]} cy={COVER_PLAYER[1]} r="13" fill="#eaf1fb" />
+        <circle cx={COVER_PLAYER[0]} cy={COVER_PLAYER[1]} r="24" fill="none" stroke="rgba(234,241,251,0.3)" strokeWidth="2" />
       </svg>
 
       <div className="vignette" />

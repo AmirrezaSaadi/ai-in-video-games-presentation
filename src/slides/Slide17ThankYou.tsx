@@ -1,4 +1,5 @@
 import { Slide } from '../components/primitives'
+import { END_GOAL, END_START, END_TRAIL, END_WALLS, pathD } from '../data/coverArt'
 
 /** Slide 17 - closes the loop by mirroring the cover's composition. */
 export default function Slide17ThankYou() {
@@ -27,11 +28,11 @@ export default function Slide17ThankYou() {
             <line key={`h${i}`} x1="0" y1={i * 40} x2="860" y2={i * 40} />
           ))}
         </g>
-        <rect x="120" y="180" width="40" height="300" fill="#131c2c" />
-        <rect x="300" y="480" width="360" height="40" fill="#131c2c" />
-        <rect x="620" y="220" width="40" height="240" fill="#131c2c" />
+        {END_WALLS.map((w) => (
+          <rect key={`${w.x}-${w.y}`} x={w.x} y={w.y} width={w.w} height={w.h} fill="#131c2c" />
+        ))}
         <path
-          d="M 100 100 L 100 560 L 460 560 L 460 880 L 780 880 L 780 940"
+          d={pathD(END_TRAIL)}
           fill="none"
           stroke="url(#end-path)"
           strokeWidth="7"
@@ -39,7 +40,7 @@ export default function Slide17ThankYou() {
           strokeLinejoin="round"
         />
         <path
-          d="M 100 100 L 100 560 L 460 560 L 460 880 L 780 880 L 780 940"
+          d={pathD(END_TRAIL)}
           fill="none"
           stroke="#ffffff"
           strokeWidth="2"
@@ -48,9 +49,9 @@ export default function Slide17ThankYou() {
           opacity="0.9"
           style={{ animation: 'coverDash 2.6s linear infinite' }}
         />
-        <circle cx="100" cy="100" r="13" fill="#34d399" />
-        <circle cx="780" cy="940" r="14" fill="#e879f9" />
-        <circle cx="780" cy="940" r="30" fill="none" stroke="#e879f9" strokeWidth="2" opacity="0.5" />
+        <circle cx={END_START[0]} cy={END_START[1]} r="13" fill="#34d399" />
+        <circle cx={END_GOAL[0]} cy={END_GOAL[1]} r="14" fill="#e879f9" />
+        <circle cx={END_GOAL[0]} cy={END_GOAL[1]} r="30" fill="none" stroke="#e879f9" strokeWidth="2" opacity="0.5" />
       </svg>
 
       <div className="vignette" />
