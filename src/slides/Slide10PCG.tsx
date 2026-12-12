@@ -1,4 +1,5 @@
 import { Cite, Figure, Slide, SlideHead } from '../components/primitives'
+import { asset } from '../presentation/assets'
 
 const TECHNIQUES = [
   {
@@ -81,14 +82,14 @@ export default function Slide10PCG() {
             </h2>
             <div style={{ display: 'flex', gap: 13 }}>
               <Figure
-                src="/img/minecraft-mountains.jpg"
+                src={asset('/img/minecraft-mountains.jpg')}
                 alt="Minecraft mountain biome terrain"
                 caption="Terrain from gradient noise"
                 ratio={16 / 10}
                 style={{ flex: '1 1 0', minWidth: 0 }}
               />
               <Figure
-                src="/img/minecraft-jungle.jpg"
+                src={asset('/img/minecraft-jungle.jpg')}
                 alt="Minecraft jungle biome"
                 caption="Biome selected before terrain"
                 ratio={16 / 10}

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { ReactNode } from 'react'
 import { Cite, Figure, Slide, SlideHead } from '../components/primitives'
+import { asset } from '../presentation/assets'
 
 /* ------------------------------------------------ per-game visuals */
 
@@ -323,7 +324,7 @@ const CASES: Case[] = [
     ],
     refs: [5],
     visual: <PacmanVisual />,
-    photo: { src: '/img/pacman-ghosts.svg', alt: 'Blinky, Pinky, Inky and Clyde', caption: 'Blinky, Pinky, Inky, Clyde - Bandai Namco official art' },
+    photo: { src: asset('/img/pacman-ghosts.svg'), alt: 'Blinky, Pinky, Inky and Clyde', caption: 'Blinky, Pinky, Inky, Clyde - Bandai Namco official art' },
   },
   {
     key: 'fear',
@@ -364,7 +365,7 @@ const CASES: Case[] = [
     ],
     refs: [7],
     visual: <L4DVisual />,
-    photo: { src: '/img/l4d2-pax-booth.jpg', alt: 'Left 4 Dead 2 booth at PAX 2009', caption: 'Left 4 Dead 2, PAX 2009 - the only freely licensed L4D imagery available' },
+    photo: { src: asset('/img/l4d2-pax-booth.jpg'), alt: 'Left 4 Dead 2 booth at PAX 2009', caption: 'Left 4 Dead 2, PAX 2009 - the only freely licensed L4D imagery available' },
   },
   {
     key: 'alien',

@@ -1,4 +1,5 @@
 import { Cite, Figure, Slide, SlideHead } from '../components/primitives'
+import { asset } from '../presentation/assets'
 
 type Node = { year: string; label: string; detail: string }
 
@@ -104,28 +105,28 @@ export default function Slide04History() {
           </div>
           <div style={{ display: 'flex', gap: 16 }}>
             <Figure
-              src="/img/space-invaders-cabinet.jpg"
+              src={asset('/img/space-invaders-cabinet.jpg')}
               alt="Space Invaders arcade cabinet"
               caption="Space Invaders, 1978"
               ratio={16 / 9}
               style={{ flex: '1 1 0', minWidth: 0 }}
             />
             <Figure
-              src="/img/pacman-ghosts.svg"
+              src={asset('/img/pacman-ghosts.svg')}
               alt="Blinky, Pinky, Inky and Clyde"
               caption="The four Pac-Man ghosts, 1980"
               ratio={16 / 9}
               style={{ flex: '1 1 0', minWidth: 0, background: '#070a11' }}
             />
             <Figure
-              src="/img/bbc-micro.jpg"
+              src={asset('/img/bbc-micro.jpg')}
               alt="BBC Micro computer"
               caption="BBC Micro - the machine Elite shipped on, 1984"
               ratio={16 / 9}
               style={{ flex: '1 1 0', minWidth: 0 }}
             />
             <Figure
-              src="/img/rogue-ascii.png"
+              src={asset('/img/rogue-ascii.png')}
               alt="Rogue ASCII dungeon screen"
               caption="Rogue, 1980 - generated dungeons"
               ratio={16 / 9}
@@ -133,7 +134,7 @@ export default function Slide04History() {
               style={{ flex: '1 1 0', minWidth: 0, background: '#070a11' }}
             />
             <Figure
-              src="/img/alphago-game4.jpg"
+              src={asset('/img/alphago-game4.jpg')}
               alt="Go board diagram of AlphaGo versus Lee Sedol, game 4"
               caption="AlphaGo vs Lee Sedol, game 4, 2016"
               ratio={16 / 9}
