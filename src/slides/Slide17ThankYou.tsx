@@ -98,16 +98,26 @@ export default function Slide17ThankYou() {
           </p>
         </div>
 
-        <a
-          className="rise repo-link"
-          href="https://github.com/AmirrezaSaadi/ai-in-video-games-presentation"
-          target="_blank"
-          rel="noreferrer"
-          style={{ animationDelay: '340ms' }}
-        >
-          <span className="repo-link__label">Source code &middot; full deck</span>
-          <span className="repo-link__url">github.com/AmirrezaSaadi/ai-in-video-games-presentation</span>
-        </a>
+        <div className="rise repo-card" style={{ animationDelay: '340ms' }}>
+          <a
+            className="repo-row"
+            href="https://amirrezasaadi.github.io/ai-in-video-games-presentation/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <span className="repo-row__label">Open the deck</span>
+            <span className="repo-row__url">amirrezasaadi.github.io/ai-in-video-games-presentation</span>
+          </a>
+          <a
+            className="repo-row"
+            href="https://github.com/AmirrezaSaadi/ai-in-video-games-presentation"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <span className="repo-row__label">Source code</span>
+            <span className="repo-row__url">github.com/AmirrezaSaadi/ai-in-video-games-presentation</span>
+          </a>
+        </div>
 
         <footer
           className="rise"

@@ -1188,29 +1188,38 @@ body {
 }
 
 /* =========================================================================
-   REPOSITORY LINK - the closing slide points at the public source
+   LINKS ON THE CLOSING SLIDE
+   A live URL, so a visitor can open the deck without cloning anything, and
+   the source underneath it.
    ========================================================================= */
-.repo-link {
+.repo-card {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 24px;
+  border: 1px solid rgba(76, 201, 240, 0.32);
+  background: rgba(76, 201, 240, 0.06);
+}
+
+.repo-row {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 5px;
-  margin-bottom: 24px;
-  padding: 12px 17px;
-  border: 1px solid rgba(76, 201, 240, 0.34);
-  background: rgba(76, 201, 240, 0.07);
+  gap: 4px;
+  padding: 11px 17px;
   text-decoration: none;
-  transition: background 200ms ease, border-color 200ms ease, transform 200ms ease;
+  transition: background 180ms ease;
 }
 
-.repo-link:hover,
-.repo-link:focus-visible {
-  background: rgba(76, 201, 240, 0.15);
-  border-color: rgba(76, 201, 240, 0.62);
-  transform: translateY(-2px);
+.repo-row + .repo-row {
+  border-top: 1px solid rgba(76, 201, 240, 0.2);
 }
 
-.repo-link__label {
+.repo-row:hover,
+.repo-row:focus-visible {
+  background: rgba(76, 201, 240, 0.14);
+}
+
+.repo-row__label {
   font-family: var(--font-mono);
   font-size: 12px;
   letter-spacing: 0.16em;
@@ -1218,9 +1227,9 @@ body {
   color: #4cc9f0;
 }
 
-.repo-link__url {
+.repo-row__url {
   font-family: var(--font-mono);
-  font-size: 16.5px;
+  font-size: 16px;
   letter-spacing: -0.01em;
   color: #eaf1fb;
   word-break: break-all;

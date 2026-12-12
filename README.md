@@ -5,6 +5,8 @@ Intelligence Fundamentals course.
 
 *How intelligent systems create believable worlds, adaptive enemies, and engaging gameplay.*
 
+**Open the deck:** <https://amirrezasaadi.github.io/ai-in-video-games-presentation/>
+
 **Source code:** <https://github.com/AmirrezaSaadi/ai-in-video-games-presentation>
 
 Seventeen slides, five families of technique, three live interactive demonstrations, a presenter
