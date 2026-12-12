@@ -1,0 +1,1224 @@
+/* =====================================================================
+   AI in Video Games - design system
+   Tokens, reset, base typography and the shared slide primitives.
+   The slide canvas is a fixed 1920x1080 stage that is scaled to fit the
+   viewport, so every length inside .slide is an absolute design pixel.
+   ===================================================================== */
+
+/* ---------------------------------------------------------------- reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+/* --------------------------------------------------------------- tokens */
+:root {
+  /* surfaces */
+  --ink: #05070c;
+  --ink-2: #080b12;
+  --ink-3: #0c111b;
+  --panel: rgba(255, 255, 255, 0.028);
+  --panel-2: rgba(255, 255, 255, 0.05);
+  --line: rgba(150, 180, 225, 0.14);
+  --line-strong: rgba(160, 190, 235, 0.26);
+
+  /* ink on dark */
+  --fg: #eaf1fb;
+  --fg-dim: #a6b6cf;
+  --fg-faint: #8598b3;
+
+  /* accents */
+  --cyan: #4cc9f0;
+  --cyan-deep: #22a7d6;
+  --violet: #8b5cf6;
+  --blue: #3b82f6;
+  --amber: #f5b23e;
+  --red: #ff5470;
+  --green: #34d399;
+  --magenta: #e879f9;
+
+  /* per-slide accent, overridden by <Slide accent="..."> */
+  --accent: var(--cyan);
+  --accent-2: var(--violet);
+
+  /* type */
+  --font-display: 'Space Grotesk', 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --font-text: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace;
+
+  /* scale (design px on the 1920x1080 stage) */
+  --t-hero: 132.2px;
+  --t-hero-sub: 33.6px;
+  --t-title: 76.2px;
+  --t-h2: 44.8px;
+  --t-sub: 33.6px;
+  --t-lede: 28.0px;
+  --t-body: 22.4px;
+  --t-small: 19.0px;
+  --t-micro: 15.7px;
+
+  /* geometry */
+  --pad-x: 103.0px;
+  --pad-y: 68px;
+  --radius: 3.4px;
+}
+
+/* ----------------------------------------------------------------- base */
+body {
+  background: var(--ink);
+  color: var(--fg);
+  font-family: var(--font-text);
+  font-size: 17.9px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow: hidden;
+}
+
+/* =========================================================================
+   THE SLIDE CANVAS
+   ========================================================================= */
+.slide {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: var(--pad-y) var(--pad-x);
+  background:
+    radial-gradient(120% 90% at 12% -10%, rgba(76, 201, 240, 0.07), transparent 55%),
+    radial-gradient(90% 80% at 100% 105%, rgba(139, 92, 246, 0.08), transparent 60%),
+    linear-gradient(178deg, var(--ink-2) 0%, var(--ink) 60%, #04060a 100%);
+  color: var(--fg);
+  font-family: var(--font-text);
+  isolation: isolate;
+}
+
+/* a few slides want a lighter / warmer bed */
+.slide--flat {
+  background: var(--ink);
+}
+
+.slide--navy {
+  background:
+    radial-gradient(110% 80% at 80% 0%, rgba(59, 130, 246, 0.13), transparent 60%),
+    linear-gradient(180deg, #070b16 0%, #05070d 100%);
+}
+
+/* decorative layers ------------------------------------------------- */
+.slide-rule {
+  position: absolute;
+  left: var(--pad-x);
+  right: var(--pad-x);
+  top: calc(var(--pad-y) + 62px);
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent) 0%, rgba(255, 255, 255, 0.08) 26%, transparent 100%);
+  opacity: 0.55;
+}
+
+/* faint cartesian grid used behind technical slides */
+.grid-bed {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(150, 180, 225, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(150, 180, 225, 0.055) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: radial-gradient(120% 100% at 50% 0%, #000 5%, transparent 78%);
+  pointer-events: none;
+}
+
+/* dotted bed - calmer, editorial */
+.dot-bed {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(160, 190, 235, 0.13) 1.4px, transparent 1.4px);
+  background-size: 34px 34px;
+  mask-image: radial-gradient(90% 80% at 78% 20%, #000 0%, transparent 72%);
+  pointer-events: none;
+}
+
+/* large soft colour bloom, positioned per slide */
+.bloom {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(130% 110% at 50% 45%, transparent 40%, rgba(0, 0, 0, 0.55) 100%);
+  pointer-events: none;
+}
+
+/* thin top edge light */
+.slide::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0.75;
+}
+
+/* =========================================================================
+   SLIDE HEADER
+   ========================================================================= */
+.s-head {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  flex: 0 0 auto;
+}
+
+.s-kicker {
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.s-kicker--dim {
+  color: var(--fg-faint);
+}
+
+.s-head-rule {
+  flex: 1 1 auto;
+  height: 1px;
+  background: linear-gradient(90deg, var(--line-strong), transparent);
+  transform: translateY(-4px);
+}
+
+.s-index {
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  letter-spacing: 0.14em;
+  color: var(--fg-faint);
+  white-space: nowrap;
+}
+
+/* =========================================================================
+   TYPOGRAPHY
+   ========================================================================= */
+.t-hero {
+  font-family: var(--font-display);
+  font-size: var(--t-hero);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+  margin: 0;
+}
+
+.t-title {
+  font-family: var(--font-display);
+  font-size: var(--t-title);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+  margin: 0;
+}
+
+.t-h2 {
+  font-family: var(--font-display);
+  font-size: var(--t-h2);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.014em;
+  margin: 0;
+}
+
+.t-sub {
+  font-family: var(--font-display);
+  font-size: var(--t-sub);
+  font-weight: 500;
+  line-height: 1.16;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+.t-lede {
+  font-size: var(--t-lede);
+  line-height: 1.45;
+  color: var(--fg-dim);
+  text-wrap: pretty;
+  margin: 0;
+}
+
+.t-body {
+  font-size: var(--t-body);
+  line-height: 1.56;
+  color: var(--fg-dim);
+  text-wrap: pretty;
+  margin: 0;
+}
+
+.t-small {
+  font-size: var(--t-small);
+  line-height: 1.5;
+  color: var(--fg-dim);
+  margin: 0;
+}
+
+.t-micro {
+  font-size: var(--t-micro);
+  line-height: 1.5;
+  color: var(--fg-faint);
+  margin: 0;
+}
+
+.t-mono {
+  font-family: var(--font-mono);
+  font-size: 16.8px;
+  letter-spacing: 0.01em;
+}
+
+.t-em {
+  color: var(--fg);
+}
+
+.t-accent {
+  color: var(--accent);
+}
+
+.t-strong {
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.t-num {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.t-label {
+  font-family: var(--font-mono);
+  font-size: 15.6px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--fg-faint);
+}
+
+/* gradient headline used sparingly, on cover + closing slides only */
+.t-grad {
+  background: linear-gradient(96deg, #ffffff 8%, #bcd8f5 40%, var(--accent) 78%, var(--accent-2) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* =========================================================================
+   CONTENT PRIMITIVES
+   ========================================================================= */
+.s-body {
+  position: relative;
+  z-index: 2;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding-top: 28px;
+}
+
+.s-foot {
+  position: relative;
+  z-index: 2;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding-top: 18px;
+  font-size: var(--t-micro);
+  color: var(--fg-faint);
+}
+
+/* numbered editorial list ------------------------------------------ */
+.numlist {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.numlist li {
+  display: grid;
+  grid-template-columns: 46px 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.numlist .n {
+  font-family: var(--font-mono);
+  font-size: 16.8px;
+  color: var(--accent);
+  padding-top: 4px;
+  border-top: 1px solid var(--line-strong);
+}
+
+/* compact bullet list ---------------------------------------------- */
+.bullets {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.bullets li {
+  position: relative;
+  padding-left: 22px;
+  font-size: var(--t-body);
+  line-height: 1.45;
+  color: var(--fg-dim);
+}
+
+.bullets li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 7px;
+  height: 7px;
+  background: var(--accent);
+  transform: rotate(45deg);
+  opacity: 0.9;
+}
+
+.bullets--tight {
+  gap: 9px;
+}
+
+.bullets--tight li {
+  font-size: var(--t-small);
+}
+
+/* definition row --------------------------------------------------- */
+.deflist {
+  display: flex;
+  flex-direction: column;
+}
+
+.deflist > div {
+  display: grid;
+  grid-template-columns: 210px 1fr;
+  gap: 22px;
+  padding: 13px 0;
+  border-top: 1px solid var(--line);
+}
+
+.deflist > div:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.deflist dt {
+  font-family: var(--font-mono);
+  font-size: 16.8px;
+  color: var(--accent);
+  letter-spacing: 0.02em;
+}
+
+.deflist dd {
+  margin: 0;
+  font-size: var(--t-small);
+  line-height: 1.5;
+  color: var(--fg-dim);
+}
+
+/* tag / chip ------------------------------------------------------- */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 11px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 15.0px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-dim);
+}
+
+.tag--accent {
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+.tag--warn {
+  border-color: rgba(245, 178, 62, 0.5);
+  color: var(--amber);
+}
+
+/* panel ------------------------------------------------------------ */
+.panel {
+  position: relative;
+  padding: 26px 28px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+
+.panel--accent {
+  border-left: 2px solid var(--accent);
+}
+
+/* a quote / statement block: only typography, no box */
+.statement {
+  font-family: var(--font-display);
+  font-size: 58.2px;
+  font-weight: 600;
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  margin: 0;
+}
+
+/* key-value micro grid -------------------------------------------- */
+.kv {
+  display: grid;
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+
+.kv > div {
+  background: #070b12;
+  padding: 14px 16px;
+}
+
+.kv dt {
+  font-family: var(--font-mono);
+  font-size: 14.4px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg-faint);
+  margin-bottom: 5px;
+}
+
+.kv dd {
+  margin: 0;
+  font-size: var(--t-small);
+  color: var(--fg-dim);
+  line-height: 1.4;
+}
+
+/* references ------------------------------------------------------- */
+.refs {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.refs li {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  gap: 12px;
+  font-size: 16.2px;
+  line-height: 1.42;
+  color: var(--fg-faint);
+}
+
+.refs li b {
+  color: var(--fg-dim);
+  font-weight: 500;
+}
+
+.refs a {
+  color: var(--fg-faint);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(160, 190, 235, 0.24);
+  word-break: break-all;
+}
+
+.refs a:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.cite {
+  font-family: var(--font-mono);
+  font-size: 14.4px;
+  color: var(--fg-faint);
+  letter-spacing: 0.04em;
+}
+
+.cite a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px dotted rgba(160, 190, 235, 0.4);
+}
+
+.cite a:hover {
+  color: var(--accent);
+}
+
+/* =========================================================================
+   IMAGERY
+   ========================================================================= */
+.figure {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.figure-media {
+  position: relative;
+  overflow: hidden;
+  background: #04060a;
+  border: 1px solid var(--line);
+  aspect-ratio: var(--ar, 1.7778);
+}
+
+.figure-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* absolutely fill the parent box (for full-bleed hero images) */
+.figure--fill,
+.figure--fill .figure-media {
+  position: absolute;
+  inset: 0;
+}
+
+.figure--fill .figure-media {
+  border: none;
+}
+
+/* subtle screen treatment so stock screenshots sit inside the design */
+.figure--treated .figure-media img {
+  filter: saturate(1.05) contrast(1.06);
+}
+
+/* low-resolution pixel art scaled with nearest-neighbour */
+.figure--pixel .figure-media img {
+  image-rendering: pixelated;
+}
+
+.figcap {
+  font-family: var(--font-mono);
+  font-size: 14.4px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fg-faint);
+  margin-top: 9px;
+}
+
+/* caption sits on a scrim when the image is full-bleed */
+.figure--fill .figcap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+  padding: 40px 20px 14px;
+  background: linear-gradient(180deg, transparent, rgba(3, 5, 9, 0.88) 62%);
+  color: #b9c8dd;
+}
+
+/* optional scrim behind a full-bleed image, for legible overlaid text */
+.fig-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, rgba(4, 6, 11, 0.94) 22%, rgba(4, 6, 11, 0.72) 48%, rgba(4, 6, 11, 0.24) 100%);
+}
+
+/* image placeholder if an asset is missing - honest, not "broken" */
+.fig-missing {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.02) 0 12px, transparent 12px 24px),
+    #070a11;
+  color: var(--fg-faint);
+  font-family: var(--font-mono);
+  font-size: 14.4px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 20px;
+}
+
+/* =========================================================================
+   TABLES
+   ========================================================================= */
+.tbl {
+  width: 100%;
+  font-size: var(--t-small);
+}
+
+.tbl th {
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 14.4px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--fg-faint);
+  padding: 0 16px 11px 0;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.tbl td {
+  padding: 13px 16px 13px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--fg-dim);
+  vertical-align: top;
+  line-height: 1.42;
+}
+
+.tbl td:first-child {
+  color: var(--fg);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.tbl tr:last-child td {
+  border-bottom: none;
+}
+
+/* =========================================================================
+   DIAGRAM HELPERS (SVG)
+   ========================================================================= */
+/* Diagram defaults live on the SVG ROOT so they are *inherited*. A descendant's own
+   fill or font-size attribute then wins, which is what every diagram in this deck
+   expects. Declaring them on `.diagram text` instead would out-specify the
+   presentation attributes on every child and force one colour and size everywhere. */
+.diagram {
+  display: block;
+  overflow: visible;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  letter-spacing: 0.05em;
+  fill: var(--fg-dim);
+}
+
+.diagram text {
+  font-family: inherit;
+  letter-spacing: inherit;
+}
+
+.diagram .d-title {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  fill: var(--fg);
+}
+
+.diagram .d-box {
+  fill: rgba(255, 255, 255, 0.03);
+  stroke: rgba(160, 190, 235, 0.28);
+  stroke-width: 1.4;
+}
+
+.diagram .d-box--accent {
+  fill: color-mix(in srgb, var(--accent) 12%, transparent);
+  stroke: color-mix(in srgb, var(--accent) 62%, transparent);
+}
+
+.diagram .d-node {
+  fill: #0a1020;
+  stroke: rgba(160, 190, 235, 0.34);
+  stroke-width: 1.4;
+}
+
+.diagram .d-line {
+  stroke: rgba(160, 190, 235, 0.4);
+  stroke-width: 1.4;
+  fill: none;
+}
+
+.diagram .d-line--accent {
+  stroke: var(--accent);
+  stroke-width: 1.8;
+  fill: none;
+}
+
+.diagram .d-dash {
+  stroke-dasharray: 5 5;
+}
+
+/* animated flow along a path */
+.diagram .d-flow {
+  stroke: var(--accent);
+  stroke-width: 2;
+  fill: none;
+  stroke-dasharray: 7 11;
+  animation: flow 1.6s linear infinite;
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: -36;
+  }
+}
+
+/* marching dashes along the cover's search path */
+@keyframes coverDash {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+
+.cover-art {
+  pointer-events: none;
+}
+
+.cover .t-hero {
+  text-shadow: 0 22px 60px rgba(0, 0, 0, 0.6);
+}
+
+.diagram .d-lab {
+  fill: var(--fg-faint);
+  font-size: 13px;
+}
+
+/* =========================================================================
+   MOTION
+   ========================================================================= */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* slide enter transitions, driven by the controller */
+.stage[data-dir='next'] .slide {
+  animation: slideInNext 420ms cubic-bezier(0.22, 0.68, 0.24, 1) both;
+}
+
+.stage[data-dir='prev'] .slide {
+  animation: slideInPrev 420ms cubic-bezier(0.22, 0.68, 0.24, 1) both;
+}
+
+@keyframes slideInNext {
+  from {
+    opacity: 0;
+    transform: translate3d(34px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes slideInPrev {
+  from {
+    opacity: 0;
+    transform: translate3d(-34px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* staggered entrance for slide content: opt in with .rise / .rise-kids */
+.rise {
+  animation: riseIn 560ms cubic-bezier(0.22, 0.68, 0.24, 1) both;
+}
+
+.rise-kids > * {
+  animation: riseIn 540ms cubic-bezier(0.22, 0.68, 0.24, 1) both;
+}
+
+.rise-kids > *:nth-child(1) { animation-delay: 40ms; }
+.rise-kids > *:nth-child(2) { animation-delay: 100ms; }
+.rise-kids > *:nth-child(3) { animation-delay: 160ms; }
+.rise-kids > *:nth-child(4) { animation-delay: 220ms; }
+.rise-kids > *:nth-child(5) { animation-delay: 280ms; }
+.rise-kids > *:nth-child(6) { animation-delay: 340ms; }
+.rise-kids > *:nth-child(7) { animation-delay: 400ms; }
+.rise-kids > *:nth-child(8) { animation-delay: 460ms; }
+.rise-kids > *:nth-child(n + 9) { animation-delay: 520ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* =========================================================================
+   DEMO SHELL - shared chrome for the three interactive demonstrations
+   ========================================================================= */
+.demo {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  background: #06090f;
+  border: 1px solid var(--line-strong);
+}
+
+.demo-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.022);
+}
+
+.demo-title {
+  font-family: var(--font-mono);
+  font-size: 15.6px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg-dim);
+}
+
+.demo-stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  position: relative;
+}
+
+/* stage with a fixed side panel: canvas on the left, readout on the right */
+.demo-stage--split {
+  display: flex;
+  align-items: stretch;
+}
+
+.demo-side {
+  flex: 0 0 210px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+  border-left: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.demo-side--wide {
+  flex: 0 0 352px;
+  gap: 9px;
+  padding: 10px;
+}
+
+.legend {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 13.2px;
+  letter-spacing: 0.06em;
+  color: var(--fg-faint);
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legend i {
+  flex: 0 0 auto;
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+}
+
+.legend i[style*='border'] {
+  border-radius: 2px;
+}
+
+.demo-side .demo-note {
+  margin-top: auto;
+  font-size: 13.8px;
+  line-height: 1.45;
+}
+
+.demo-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* A canvas reports its backing-store width as intrinsic width, so as a flex
+     item it refuses to shrink and pushes the side panel out of the demo box
+     (and over the neighbouring column). These two lines keep the canvas inside
+     its track, which is what the fit/DPR logic below already assumes. */
+  min-width: 0;
+  min-height: 0;
+  flex: 1 1 auto;
+  touch-action: none;
+}
+
+/* every direct child of a split stage may shrink, so a fixed-width side panel
+   never gets pushed outside the panel */
+.demo-stage--split > * {
+  min-width: 0;
+}
+
+.demo-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 11px 16px;
+  border-top: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.022);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  font-size: 15.7px;
+  font-weight: 500;
+  color: var(--fg);
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid var(--line-strong);
+  transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+  white-space: nowrap;
+}
+
+.btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn:disabled:hover {
+  background: rgba(255, 255, 255, 0.055);
+  border-color: var(--line-strong);
+}
+
+.btn:focus-visible,
+.slider:focus-visible,
+.ov-thumb:focus-visible,
+.nav-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.btn--primary {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 60%, transparent);
+  color: #fff;
+}
+
+.btn--ghost {
+  background: transparent;
+}
+
+.btn[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--accent) 24%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 65%, transparent);
+  color: #fff;
+}
+
+.slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 120px;
+  height: 3px;
+  background: rgba(160, 190, 235, 0.24);
+  outline-offset: 6px;
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+  cursor: pointer;
+}
+
+.slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: none;
+  border-radius: 50%;
+  background: var(--accent);
+  cursor: pointer;
+}
+
+.demo-field {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-mono);
+  font-size: 15.0px;
+  letter-spacing: 0.06em;
+  color: var(--fg-faint);
+  white-space: nowrap;
+}
+
+.demo-readout {
+  display: grid;
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 15.0px;
+}
+
+.demo-readout > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 8px 11px;
+  background: #070b12;
+}
+
+.demo-readout dt {
+  color: var(--fg-dim);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 13.8px;
+}
+
+.demo-readout dd {
+  margin: 0;
+  color: var(--fg);
+  font-variant-numeric: tabular-nums;
+}
+
+.demo-log {
+  font-family: var(--font-mono);
+  font-size: 14.4px;
+  line-height: 1.7;
+  color: var(--fg-faint);
+  overflow: hidden;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  background: #05080e;
+}
+
+.demo-log b {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.demo-note {
+  font-size: 15.6px;
+  line-height: 1.45;
+  color: var(--fg-faint);
+  margin: 0;
+}
+
+/* =========================================================================
+   REPOSITORY LINK - the closing slide points at the public source
+   ========================================================================= */
+.repo-link {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  margin-bottom: 24px;
+  padding: 12px 17px;
+  border: 1px solid rgba(76, 201, 240, 0.34);
+  background: rgba(76, 201, 240, 0.07);
+  text-decoration: none;
+  transition: background 200ms ease, border-color 200ms ease, transform 200ms ease;
+}
+
+.repo-link:hover,
+.repo-link:focus-visible {
+  background: rgba(76, 201, 240, 0.15);
+  border-color: rgba(76, 201, 240, 0.62);
+  transform: translateY(-2px);
+}
+
+.repo-link__label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #4cc9f0;
+}
+
+.repo-link__url {
+  font-family: var(--font-mono);
+  font-size: 16.5px;
+  letter-spacing: -0.01em;
+  color: #eaf1fb;
+  word-break: break-all;
+}
